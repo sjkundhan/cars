@@ -1,0 +1,230 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background-color: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero Section */
+/* We set a large height on the hero section to create scroll space */
+.hero-section {
+  position: relative;
+  height: 400vh; /* Determines how long the scroll animation lasts */
+  background-color: #000;
+}
+
+/* The sticky container stays in the viewport while we scroll through the hero section */
+.canvas-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* The canvas scales to cover the viewport */
+#hero-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This requires special handling in JS to mimic object-fit for canvas, or we just draw it covering the canvas */
+}
+
+/* Overlay text inside the canvas container */
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 1; /* Will fade out with GSAP */
+}
+
+.hero-overlay h1 {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #fff 0%, #a0a0a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+}
+
+.hero-overlay p {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: #cccccc;
+}
+
+/* About Section */
+.about-section {
+  position: relative;
+  min-height: 100vh;
+  background-color: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  z-index: 20; /* Ensures it scrolls over or cleanly below */
+}
+
+.about-content {
+  max-width: 800px;
+  text-align: center;
+  opacity: 0; /* Hidden by default, animated in via JS */
+  transform: translateY(50px);
+}
+
+.about-content h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-content p {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #a0a0a0;
+}
+
+/* Collections Section */
+.collections-section {
+  padding: 6rem 2rem;
+  background-color: #030303;
+  min-height: 100vh;
+  position: relative;
+  z-index: 20;
+}
+
+.collections-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.collections-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, #ffffff, #666666);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.collections-header p {
+  color: #888;
+  font-size: 1.1rem;
+}
+
+/* E-Commerce Grid */
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.car-card {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.car-img-wrapper {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.car-img-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  width: 60%;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(5px);
+  z-index: 1;
+}
+
+.car-img-wrapper img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s ease;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  z-index: 2;
+}
+
+.car-card:hover .car-img-wrapper img {
+  transform: scale(1.1) translateY(-10px);
+  filter: drop-shadow(0 20px 25px rgba(0,0,0,0.8));
+}
+
+.car-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.car-info h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.view-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.view-btn:hover {
+  background: #fff;
+  color: #000;
+}

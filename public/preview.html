@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Sequence Preview</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .frame-container {
+            border: 1px solid #333;
+            padding: 5px;
+            text-align: center;
+            background: #222;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            background: #000;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        .controls {
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: #111;
+            padding: 10px;
+            z-index: 100;
+            width: 100%;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background: #444;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h1>Sequence Preview</h1>
+        <p>Previewing images from <code>public/sequence/</code></p>
+    </div>
+    <div class="grid" id="grid">
+        <!-- Images will be loaded here -->
+    </div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        for (let i = 0; i < 120; i++) {
+            const container = document.createElement('div');
+            container.className = 'frame-container';
+            
+            const img = document.createElement('img');
+            img.src = `sequence/frame_${i}.webp`;
+            img.alt = `Frame ${i}`;
+            
+            const label = document.createElement('div');
+            label.textContent = `Frame ${i}`;
+            
+            container.appendChild(img);
+            container.appendChild(label);
+            grid.appendChild(container);
+        }
+    </script>
+</body>
+</html>
